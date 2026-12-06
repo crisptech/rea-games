@@ -194,6 +194,22 @@ width start with the Fire button) with no console errors. Gaps: the saucer hit w
 in one page, touch controls of the original and any canvas size other than 780 x 540 are not recorded, and there is no
 Godot or Bevy port yet. The game is called "rocks" because Asteroids is a trademark; see `NOTICE`.
 
+## Capacitor app (Android)
+
+`apps/capacitor` wraps the 2048, Dino, Canvas Bird and Blocks play pages in a Capacitor 9 app. `scripts/sync-web.mjs` copies
+`docs/play/*.html` into `www/` byte for byte (`test/capacitor-sync.test.mjs` checks that), and a start page lists the four games, so
+`verify all --port web` (all 10 games identical on 2026-12-06) covers the game logic the app runs. No game file was changed.
+
+Built and run on Windows 11 with Gradle 9.8.2, JDK 21 and the Android 15 (API 35) Pixel 8 Pro emulator, on 2026-12-06. Tried with
+touch (adb taps and swipes, screenshots in the pull request): the start page opens each game; 2048 played by swipe to "Game over";
+Dino jumped by tap, crashed, and restarted by tap (the Hold to duck button was held once; the ducking dino was not looked at);
+Canvas Bird flapped by tap and fell to the ground; Blocks started by tap, moved, rotated and dropped with the four pad buttons,
+reached "Game over" and restarted by tap. The Back button goes from a game to the start page, and leaves the app from the start
+page (it left the app straight from a game before `MainActivity.java` handled it). Not tried: iOS (no project, no Mac), a real
+phone, other Android versions or screen sizes, landscape, audio (the pages have none), touch on the Canvas Bird pipes (no pipe was
+passed), Dino's pterodactyls and a Blocks line clear. The pages are centred in a tall window, so a phone shows empty bands above and
+below the game. The app icon and splash are Capacitor's defaults.
+
 ## Gaps (read before quoting any number)
 
 - **Coverage is what the cases hit.** Dino: only 7 crashes into the flying obstacle, none while speed-dropping; no
