@@ -114,6 +114,7 @@ Bevy port yet. The game is called "paddles" because Pong is a trademark; see `NO
 | Game | Port | Cases | Inputs | Result |
 |---|---|---|---|---|
 | Mines | web (JS) | 14 | 628 | all identical, exact comparison |
+| Mines | Godot (GDScript, headless) | 14 | 628 | all identical, exact comparison |
 
 Recorded from the unmodified original (MIT) with a fake clock and a taped `Math.random`; jQuery 1.8.3 is served from a
 local copy and its two start-up draws are cleared from the tape. The 14 cases cover all three difficulties: 25 first
@@ -121,9 +122,18 @@ clicks drew 32 mine maps (7 rejected because the clicked cell was a mine), 4 gam
 right clicks (flags and chords). Breaking the easy difficulty constant, the chord flag check and a neighbour offset made
 8, 1 and 14 of 14 cases fail.
 
+The Godot port (`ports/godot`: `mines.gd` written from `GAME.md`, `runner.gd`) was checked on Windows with Godot 4.7.2
+(CI runs 4.4.1): 14 of 14 cases identical, 628 inputs, 642 recorded states. Breaking it on purpose made `verify` fail
+each time: drawing rows before columns and dropping the `v > 0` clamp (0 of 14 pass), skipping the first-click redraw
+(10 of 14), a timer that drops its millisecond remainder (7 of 14), requiring every flag to sit on a mine before the win
+(13 of 14), and counting only real flags in a chord instead of the quirky "unflagged" state (13 of 14). Running past the
+end of the tape exits 1 with the runner's message (seen with the rows-before-columns break: the redraw loop then runs
+more times than the recording). The flood fill uses an explicit stack, not recursion (the result is the same cells). There is no playable
+Godot scene for Mines, so nothing was looked at on screen.
+
 The play page (`docs/play/mines.html`) draws its own tiles, numbers and flags; it was played in Chromium (easy board,
 a reveal with a flood fill, a flag) with no console errors. Gaps: the original's animations, its image drawing and the
-saved high scores are not recorded, and there is no Godot or Bevy port yet. The game is called "mines" because
+saved high scores are not recorded, and there is no Bevy port yet. The game is called "mines" because
 Minesweeper is a trademark; see `NOTICE`.
 
 ## Cruel Mines (mines decided as you play)
@@ -204,7 +214,7 @@ Godot or Bevy port yet. The game is called "rocks" because Asteroids is a tradem
 - The Dino and Canvas Bird originals are small copies of open-source projects (see `NOTICE`), not the commercial games.
 - Dino's first key press starts a second update chain in the original (two updates per frame); the port reproduces it.
   It was found by comparing, and is written up in `games/dino/GAME.md`.
-- Godot and Bevy ports now exist for 2048, Dino, Canvas Bird and Blocks (see the tables above); Bricks, Paddles, Mines, Cruel Mines, Snake and Rocks have a web port only, and Unity has 2048 only (see "2048 Unity port" above). For 2048, the Godot playable scene (`main.tscn`) was loaded
+- Godot and Bevy ports now exist for 2048, Dino, Canvas Bird and Blocks (see the tables above); Mines also has a Godot runner (no scene); Bricks, Paddles, Cruel Mines, Snake and Rocks have a web port only, and Unity has 2048 only (see "2048 Unity port" above). For 2048, the Godot playable scene (`main.tscn`) was loaded
   headless and fed key presses without errors; nobody has looked at it on screen. Godot 4.4.1 was downloaded from the
   official release and checked against the published SHA-512 before use. Breaking the GDScript port (spawn odds, win
   threshold) made 3 and 16 of 19 cases pass, so the check bites there too.

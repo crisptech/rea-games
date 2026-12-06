@@ -1,0 +1,5 @@
+; Engine configuration file. Headless runner for the rea-games check; the playable game is ../web.
+config_version=5
+
+[application]
+config/name="rea-mines"
