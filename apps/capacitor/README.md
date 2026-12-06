@@ -5,7 +5,7 @@ the ones in `docs/play/`, copied as they are by `scripts/sync-web.mjs`; there is
 `node bin/rea-games.mjs verify all --port web` covers what the app plays. `src/index.html` is the start page that lists the games.
 
 Only Android was built and tried (see `docs/STATUS.md`). The iOS project is not in the repository: on a Mac, run
-`npx cap add ios` in this folder, then `npm run sync` and `npx cap run ios`.
+`npm install @capacitor/ios` in this folder, then `npx cap add ios`, `npm run sync` and `npx cap run ios`.
 
 ## Run it on Android
 
